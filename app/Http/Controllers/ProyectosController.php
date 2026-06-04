@@ -48,5 +48,10 @@ class ProyectosController extends Controller
     return redirect('/proyectos')->with('exito', 'Proyecto actualizado correctamente.');
 } 
  
-    public function destroy(string $id) {}
+   public function destroy(string $id) 
+ {
+        $proyecto = Proyectos::find($id);   
+        $proyecto->delete();
+        return redirect('/proyectos')->with('exito', 'Proyecto eliminado satisfactoriamente.');
+}
 }

@@ -18,19 +18,16 @@
     </div>
 </nav>
 
+@if(session('exito'))
+        <div class="alert alert-success">
+            {{ session('exito') }}
+        </div>
+    @endif
+
     <h1>Proyectos</h1>
     <a href="/proyectos/create" class="btn btn-primary mb-3">Nuevo Proyecto</a>
 
     <table class="table table-bordered">
-        <thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Descripción</th>
-                <th>Fecha de creación</th> 
-                <th>Acciones</th> 
-            </tr>
-        </thead>
         <tbody>
             @foreach ($proyectos as $proyecto)
             <tr>
@@ -40,6 +37,12 @@
                 <td>{{ $proyecto->created_at }}</td>
                 <td>
                     <a href="/proyectos/{{ $proyecto->id }}/edit" class="btn btn-warning btn-sm">Editar</a>
+                    
+                    <form action="/proyectos/{{ $proyecto->id }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de que deseas eliminar este proyecto?')">Eliminar</button>
+                    </form>
                </td>
             </tr>
             @endforeach
